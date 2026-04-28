@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLX Pro | VIP Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo" onclick="showView('home')">OLX<span>.</span></div>
+            <div class="search-box">
+                <input type="text" id="find" placeholder="Find Cars, Mobile Phones and more...">
+                <button onclick="handleSearch()">🔍</button>
+            </div>
+            <div class="user-menu" id="nav-user-menu">
+                </div>
+        </div>
+    </nav>
+
+    <div id="auth-modal" class="modal-overlay" style="display: none;">
+        <div class="auth-card modal-content">
+            <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+            <h2 id="auth-title">Login</h2>
+            <input type="email" id="auth-email" placeholder="Email">
+            <input type="password" id="auth-pass" placeholder="Password">
+            <button class="btn-main" onclick="handleAuth()">Continue</button>
+            <p onclick="toggleAuthMode()" id="auth-toggle-text" style="cursor:pointer; color:#3a77ff; margin-top:15px;">
+                Don't have an account? Register
+            </p>
+        </div>
+    </div>
+
+    <main class="container">
+        <section id="view-home" class="view">
+            <h2 class="title">Fresh recommendations</h2>
+            <div id="product-grid" class="grid"></div>
+        </section>
+
+        <section id="view-add-post" class="view" style="display: none;">
+            <div class="auth-card">
+                <h2>Post Your Ad</h2>
+                <input type="text" id="post-title" placeholder="Product Title">
+                <input type="number" id="post-price" placeholder="Price in $">
+                <input type="text" id="post-img" placeholder="Image URL (Link)">
+                <textarea id="post-desc" placeholder="Description"></textarea>
+                <button class="btn-main" onclick="submitPost()">Post Now</button>
+            </div>
+        </section>
+
+        <section id="view-detail" class="view" style="display: none;">
+            <button class="back-btn" onclick="showView('home')">← Back to Home</button>
+            <div id="detail-content" class="detail-container"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
